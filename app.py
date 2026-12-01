@@ -2025,45 +2025,39 @@ def mostrar_analisis_regresion_equilibrio(regression_analyzer):
     corr = summary['correcciones_aplicar']
     metricas = summary['metricas']
     
-    # Mostrar en formato compacto
+    # Mostrar en formato compacto - SOLO los desequilibrios encontrados
     cols = st.columns(3)
+    col_idx = 0
     
-    # Paridad(cont.)
-    with cols[0]:
-        if deseq['paridad']:
+    # Paridad
+    if deseq['paridad']:
+        with cols[col_idx % 3]:
             desbalance_pct = abs(metricas['desbalance_pares']) * 100
-            st.markdown("Pares/Impares")
+            st.markdown("**Pares/Impares**")
             st.markdown(f"Desbalance: {desbalance_pct:.1f}%")
             if corr['paridad']:
                 st.markdown(f"→ {corr['paridad'].replace('_', ' ').title()}")
-        else:
-            st.markdown("Pares/Impares")
-            st.markdown("En equilibrio")
+            col_idx += 1
     
     # Suma
-    with cols[1]:
-        if deseq['suma']:
+    if deseq['suma']:
+        with cols[col_idx % 3]:
             z_score = metricas['z_score_suma']
-            st.markdown("Suma Total")
-            st.markdown(f"Z-Score: {z_score:+.2f}Ïƒ")
+            st.markdown("**Suma Total**")
+            st.markdown(f"Z-Score: {z_score:+.2f}σ")
             if corr['suma']:
                 st.markdown(f"→ {corr['suma'].replace('_', ' ').title()}")
                 if metricas['suma_objetivo']:
                     st.markdown(f"Objetivo: ~{metricas['suma_objetivo']:.0f}")
-        else:
-            st.markdown("Suma Total")
-            st.markdown("En equilibrio")
+            col_idx += 1
     
     # Rangos
-    with cols[2]:
-        if deseq['rangos']:
-            st.markdown("Rangos")
+    if deseq['rangos']:
+        with cols[col_idx % 3]:
+            st.markdown("**Rangos**")
             for rango, accion in corr['rangos'].items():
                 rango_nombre = rango.replace('rango_', '').title()
                 st.markdown(f"{rango_nombre}: {accion}")
-        else:
-            st.markdown("Rangos")
-            st.markdown("En equilibrio")
 
 
 def mostrar_analisis_resonancia_ciclos(cycle_resonance_analyzer):
