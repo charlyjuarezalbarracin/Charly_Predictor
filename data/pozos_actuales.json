@@ -1,115 +1,115 @@
 {
   "Meta": {
-    "fecha": "2026-10-28",
-    "sorteo": "3421",
+    "fecha": "2026-11-29",
+    "sorteo": "3430",
     "fuente": "https://www.loteriasantafe.gov.ar/quini-6-2/"
   },
   "Resultados": {
     "Tradicional": [
-      6,
-      25,
-      34,
-      36,
-      38,
-      45
-    ],
-    "Segunda": [
-      9,
-      19,
-      26,
-      29,
+      22,
+      30,
       33,
+      36,
+      37,
       44
     ],
-    "Revancha": [
+    "Segunda": [
+      8,
+      14,
+      21,
       22,
-      26,
-      35,
-      42,
-      43,
-      45
+      27,
+      31
+    ],
+    "Revancha": [
+      0,
+      7,
+      8,
+      17,
+      38,
+      41
     ],
     "SiempreSale": [
-      20,
-      22,
-      26,
-      35,
-      36,
-      37
+      3,
+      6,
+      8,
+      38,
+      39,
+      43
     ]
   },
   "Premios": {
     "Tradicional": {
+      "6": {
+        "pozo": "1808489088",
+        "ganadores": "Vacante",
+        "premio_unitario": null
+      },
+      "5": {
+        "pozo": "53900892",
+        "ganadores": "8",
+        "premio_unitario": "6737611.50"
+      },
+      "4": {
+        "pozo": "16170267",
+        "ganadores": "706",
+        "premio_unitario": "22904.06"
+      }
+    },
+    "Segunda": {
       "6": {
         "pozo": "1100000000",
         "ganadores": "Vacante",
         "premio_unitario": null
       },
       "5": {
-        "pozo": "41095944",
-        "ganadores": "4",
-        "premio_unitario": "10273986.00"
+        "pozo": "53900892",
+        "ganadores": "122",
+        "premio_unitario": "441810.59"
       },
       "4": {
-        "pozo": "12328783",
-        "ganadores": "474",
-        "premio_unitario": "26010.09"
-      }
-    },
-    "Segunda": {
-      "6": {
-        "pozo": "1504931702",
-        "ganadores": "Vacante",
-        "premio_unitario": null
-      },
-      "5": {
-        "pozo": "41095944",
-        "ganadores": "13",
-        "premio_unitario": "3161226.46"
-      },
-      "4": {
-        "pozo": "12328783",
-        "ganadores": "1247",
-        "premio_unitario": "9886.75"
+        "pozo": "16170267",
+        "ganadores": "3399",
+        "premio_unitario": "5547.85"
       }
     },
     "Revancha": {
       "6": {
-        "pozo": "1080516153",
-        "ganadores": "1",
-        "premio_unitario": "1080516153.60"
+        "pozo": "4721980017",
+        "ganadores": "Vacante",
+        "premio_unitario": null
       }
     },
     "SiempreSale": {
       "5": {
-        "pozo": "368765460",
-        "ganadores": "2",
-        "premio_unitario": "184382730.00"
+        "pozo": "483553800",
+        "ganadores": "8",
+        "premio_unitario": "60444225.00"
       }
     },
     "Extra": {
       "6": {
         "pozo": "200000000",
-        "ganadores": "369",
-        "premio_unitario": "542005.42"
+        "ganadores": "1407",
+        "premio_unitario": "142146.41"
       }
     }
   },
   "Tradicional": {
-    "premio": "1100000000",
+    "premio": "1808489088",
     "ganadores": "Vacante"
   },
   "Segunda": {
-    "premio": "1504931702",
+    "premio": "1100000000",
     "ganadores": "Vacante"
   },
   "Revancha": {
-    "premio": "1080516153",
-    "ganadores": "1"
+    "premio": "4721980017",
+    "ganadores": "Vacante"
   },
   "SiempreSale": {
-    "premio": "368765460",
-    "ganadores": "2"
+    "premio": "483553800",
+    "ganadores": "8"
   },
   "Historial_premios": {
     "2026-10-25": {
@@ -1196,6 +1196,582 @@
             "pozo": "200000000",
             "ganadores": "369",
             "premio_unitario": "542005.42"
+          }
+        }
+      }
+    },
+    "2026-11-01": {
+      "Meta": {
+        "fecha": "2026-11-01",
+        "sorteo": "3422",
+        "fuente": "https://www.loteriasantafe.gov.ar/quini-6-2/"
+      },
+      "Premios": {
+        "Tradicional": {
+          "6": {
+            "pozo": "1243482886",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "54216792",
+            "ganadores": "32",
+            "premio_unitario": "1694274.75"
+          },
+          "4": {
+            "pozo": "16265037",
+            "ganadores": "2453",
+            "premio_unitario": "6630.67"
+          }
+        },
+        "Segunda": {
+          "6": {
+            "pozo": "1855682085",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "54216792",
+            "ganadores": "32",
+            "premio_unitario": "1694274.75"
+          },
+          "4": {
+            "pozo": "16265037",
+            "ganadores": "1924",
+            "premio_unitario": "8453.76"
+          }
+        },
+        "Revancha": {
+          "6": {
+            "pozo": "800000000",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          }
+        },
+        "SiempreSale": {
+          "5": {
+            "pozo": "486377136",
+            "ganadores": "54",
+            "premio_unitario": "9006984.00"
+          }
+        },
+        "Extra": {
+          "6": {
+            "pozo": "200000000",
+            "ganadores": "1221",
+            "premio_unitario": "163800.16"
+          }
+        }
+      }
+    },
+    "2026-11-04": {
+      "Meta": {
+        "fecha": "2026-11-04",
+        "sorteo": "3423",
+        "fuente": "https://www.loteriasantafe.gov.ar/quini-6-2/"
+      },
+      "Premios": {
+        "Tradicional": {
+          "6": {
+            "pozo": "1493765204",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "41176296",
+            "ganadores": "35",
+            "premio_unitario": "1176465.60"
+          },
+          "4": {
+            "pozo": "12352888",
+            "ganadores": "1680",
+            "premio_unitario": "7352.91"
+          }
+        },
+        "Segunda": {
+          "6": {
+            "pozo": "2105964403",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "41176296",
+            "ganadores": "7",
+            "premio_unitario": "5882328.00"
+          },
+          "4": {
+            "pozo": "12352888",
+            "ganadores": "552",
+            "premio_unitario": "22378.42"
+          }
+        },
+        "Revancha": {
+          "6": {
+            "pozo": "1078165814",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          }
+        },
+        "SiempreSale": {
+          "5": {
+            "pozo": "369419940",
+            "ganadores": "24",
+            "premio_unitario": "15392497.50"
+          }
+        },
+        "Extra": {
+          "6": {
+            "pozo": "200000000",
+            "ganadores": "771",
+            "premio_unitario": "259403.37"
+          }
+        }
+      }
+    },
+    "2026-11-08": {
+      "Meta": {
+        "fecha": "2026-11-08",
+        "sorteo": "3424",
+        "fuente": "https://www.loteriasantafe.gov.ar/quini-6-2/"
+      },
+      "Premios": {
+        "Tradicional": {
+          "6": {
+            "pozo": "1852200529",
+            "ganadores": "1",
+            "premio_unitario": "1852200529.20"
+          },
+          "5": {
+            "pozo": "55322676",
+            "ganadores": "17",
+            "premio_unitario": "3254275.06"
+          },
+          "4": {
+            "pozo": "16596802",
+            "ganadores": "924",
+            "premio_unitario": "17961.91"
+          }
+        },
+        "Segunda": {
+          "6": {
+            "pozo": "2464399728",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "55322676",
+            "ganadores": "10",
+            "premio_unitario": "5532267.60"
+          },
+          "4": {
+            "pozo": "16596802",
+            "ganadores": "349",
+            "premio_unitario": "47555.31"
+          }
+        },
+        "Revancha": {
+          "6": {
+            "pozo": "1691817840",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          }
+        },
+        "SiempreSale": {
+          "5": {
+            "pozo": "496311948",
+            "ganadores": "266",
+            "premio_unitario": "1865834.39"
+          }
+        },
+        "Extra": {
+          "6": {
+            "pozo": "200000000",
+            "ganadores": "937",
+            "premio_unitario": "213447.17"
+          }
+        }
+      }
+    },
+    "2026-11-11": {
+      "Meta": {
+        "fecha": "2026-11-11",
+        "sorteo": "3425",
+        "fuente": "https://www.loteriasantafe.gov.ar/quini-6-2/"
+      },
+      "Premios": {
+        "Tradicional": {
+          "6": {
+            "pozo": "1100000000",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "37979964",
+            "ganadores": "10",
+            "premio_unitario": "3797996.40"
+          },
+          "4": {
+            "pozo": "11393989",
+            "ganadores": "942",
+            "premio_unitario": "12095.53"
+          }
+        },
+        "Segunda": {
+          "6": {
+            "pozo": "2691533602",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "37979964",
+            "ganadores": "20",
+            "premio_unitario": "1898998.20"
+          },
+          "4": {
+            "pozo": "11393989",
+            "ganadores": "1329",
+            "premio_unitario": "8573.36"
+          }
+        },
+        "Revancha": {
+          "6": {
+            "pozo": "2080651968",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          }
+        },
+        "SiempreSale": {
+          "5": {
+            "pozo": "340712892",
+            "ganadores": "6",
+            "premio_unitario": "56785482.00"
+          }
+        },
+        "Extra": {
+          "6": {
+            "pozo": "200000000",
+            "ganadores": "772",
+            "premio_unitario": "259067.36"
+          }
+        }
+      }
+    },
+    "2026-11-18": {
+      "Meta": {
+        "fecha": "2026-11-18",
+        "sorteo": "3427",
+        "fuente": "https://www.loteriasantafe.gov.ar/quini-6-2/"
+      },
+      "Premios": {
+        "Tradicional": {
+          "6": {
+            "pozo": "1100000000",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "41125032",
+            "ganadores": "22",
+            "premio_unitario": "1869319.64"
+          },
+          "4": {
+            "pozo": "12337509",
+            "ganadores": "1023",
+            "premio_unitario": "12060.13"
+          }
+        },
+        "Segunda": {
+          "6": {
+            "pozo": "3294600472",
+            "ganadores": "1",
+            "premio_unitario": "3294600472.80"
+          },
+          "5": {
+            "pozo": "41125032",
+            "ganadores": "30",
+            "premio_unitario": "1370834.40"
+          },
+          "4": {
+            "pozo": "12337509",
+            "ganadores": "2460",
+            "premio_unitario": "5547.85"
+          }
+        },
+        "Revancha": {
+          "6": {
+            "pozo": "3113164972",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          }
+        },
+        "SiempreSale": {
+          "5": {
+            "pozo": "368935236",
+            "ganadores": "17",
+            "premio_unitario": "21702072.71"
+          }
+        },
+        "Extra": {
+          "6": {
+            "pozo": "200000000",
+            "ganadores": "333",
+            "premio_unitario": "600600.60"
+          }
+        }
+      }
+    },
+    "2026-11-15": {
+      "Meta": {
+        "fecha": "2026-11-15",
+        "sorteo": "3426",
+        "fuente": "https://www.loteriasantafe.gov.ar/quini-6-2/"
+      },
+      "Premios": {
+        "Tradicional": {
+          "6": {
+            "pozo": "1100000000",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "54250416",
+            "ganadores": "18",
+            "premio_unitario": "3013912.00"
+          },
+          "4": {
+            "pozo": "16275124",
+            "ganadores": "871",
+            "premio_unitario": "18685.56"
+          }
+        },
+        "Segunda": {
+          "6": {
+            "pozo": "3044700540",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "54250416",
+            "ganadores": "56",
+            "premio_unitario": "968757.43"
+          },
+          "4": {
+            "pozo": "16275124",
+            "ganadores": "3449",
+            "premio_unitario": "5547.85"
+          }
+        },
+        "Revancha": {
+          "6": {
+            "pozo": "2685331440",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          }
+        },
+        "SiempreSale": {
+          "6": {
+            "pozo": "486704052",
+            "ganadores": "1",
+            "premio_unitario": "486704052.00"
+          }
+        },
+        "Extra": {
+          "6": {
+            "pozo": "200000000",
+            "ganadores": "1123",
+            "premio_unitario": "178094.39"
+          }
+        }
+      }
+    },
+    "2026-11-22": {
+      "Meta": {
+        "fecha": "2026-11-22",
+        "sorteo": "3428",
+        "fuente": "https://www.loteriasantafe.gov.ar/quini-6-2/"
+      },
+      "Premios": {
+        "Tradicional": {
+          "6": {
+            "pozo": "1219126179",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "54141012",
+            "ganadores": "54",
+            "premio_unitario": "1002611.33"
+          },
+          "4": {
+            "pozo": "16242303",
+            "ganadores": "2084",
+            "premio_unitario": "7793.81"
+          }
+        },
+        "Segunda": {
+          "6": {
+            "pozo": "1100000000",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "54141012",
+            "ganadores": "33",
+            "premio_unitario": "1640636.73"
+          },
+          "4": {
+            "pozo": "16242303",
+            "ganadores": "1727",
+            "premio_unitario": "9404.92"
+          }
+        },
+        "Revancha": {
+          "6": {
+            "pozo": "3712789051",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          }
+        },
+        "SiempreSale": {
+          "5": {
+            "pozo": "485734644",
+            "ganadores": "52",
+            "premio_unitario": "9341050.85"
+          }
+        },
+        "Extra": {
+          "6": {
+            "pozo": "200000000",
+            "ganadores": "1099",
+            "premio_unitario": "181983.62"
+          }
+        }
+      }
+    },
+    "2026-11-25": {
+      "Meta": {
+        "fecha": "2026-11-25",
+        "sorteo": "3429",
+        "fuente": "https://www.loteriasantafe.gov.ar/quini-6-2/"
+      },
+      "Premios": {
+        "Tradicional": {
+          "6": {
+            "pozo": "1458955663",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "39675456",
+            "ganadores": "6",
+            "premio_unitario": "6612576.00"
+          },
+          "4": {
+            "pozo": "11902636",
+            "ganadores": "596",
+            "premio_unitario": "19970.87"
+          }
+        },
+        "Segunda": {
+          "6": {
+            "pozo": "1100000000",
+            "ganadores": "1",
+            "premio_unitario": "1100000000.00"
+          },
+          "5": {
+            "pozo": "39675456",
+            "ganadores": "41",
+            "premio_unitario": "967694.05"
+          },
+          "4": {
+            "pozo": "11902636",
+            "ganadores": "1185",
+            "premio_unitario": "10044.42"
+          }
+        },
+        "Revancha": {
+          "6": {
+            "pozo": "4123453651",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          }
+        },
+        "SiempreSale": {
+          "5": {
+            "pozo": "355958064",
+            "ganadores": "10",
+            "premio_unitario": "35595806.40"
+          }
+        },
+        "Extra": {
+          "6": {
+            "pozo": "200000000",
+            "ganadores": "531",
+            "premio_unitario": "376647.83"
+          }
+        }
+      }
+    },
+    "2026-11-29": {
+      "Meta": {
+        "fecha": "2026-11-29",
+        "sorteo": "3430",
+        "fuente": "https://www.loteriasantafe.gov.ar/quini-6-2/"
+      },
+      "Premios": {
+        "Tradicional": {
+          "6": {
+            "pozo": "1808489088",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "53900892",
+            "ganadores": "8",
+            "premio_unitario": "6737611.50"
+          },
+          "4": {
+            "pozo": "16170267",
+            "ganadores": "706",
+            "premio_unitario": "22904.06"
+          }
+        },
+        "Segunda": {
+          "6": {
+            "pozo": "1100000000",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "53900892",
+            "ganadores": "122",
+            "premio_unitario": "441810.59"
+          },
+          "4": {
+            "pozo": "16170267",
+            "ganadores": "3399",
+            "premio_unitario": "5547.85"
+          }
+        },
+        "Revancha": {
+          "6": {
+            "pozo": "4721980017",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          }
+        },
+        "SiempreSale": {
+          "5": {
+            "pozo": "483553800",
+            "ganadores": "8",
+            "premio_unitario": "60444225.00"
+          }
+        },
+        "Extra": {
+          "6": {
+            "pozo": "200000000",
+            "ganadores": "1407",
+            "premio_unitario": "142146.41"
           }
         }
       }
