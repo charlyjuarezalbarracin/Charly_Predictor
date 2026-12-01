@@ -2020,7 +2020,7 @@ def mostrar_analisis_regresion_equilibrio(regression_analyzer):
         st.info("No se detectaron desequilibrios significativos. Sistema en equilibrio normal.")
         return
     
-    st.warning("Desequilibrios detectados. El sistema aplicará correcciones automáticas.")
+    st.info("Desequilibrios detectados. Correcciones automáticas aplicadas a los scores.")
     
     corr = summary['correcciones_aplicar']
     metricas = summary['metricas']
