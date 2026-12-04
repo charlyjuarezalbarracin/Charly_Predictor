@@ -13,6 +13,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 from datetime import datetime
 from decimal import Decimal
+from collections import Counter
+from fractions import Fraction
 import json
 from pathlib import Path
 
@@ -1660,6 +1662,8 @@ def orden_metodo_historial(metodo):
         return 1
     if 'análisis rápido' in nombre or 'analisis rapido' in nombre or 'rápido' in nombre or 'rapido' in nombre:
         return 2
+    if 'charly' in nombre:
+        return 3
     return 99
 
 
@@ -1672,14 +1676,16 @@ def normalizar_metodo_base(metodo):
         return 'Condicional'
     if 'rápido' in nombre or 'rapido' in nombre:
         return 'Rápido'
+    if 'charly' in nombre:
+        return 'Charly'
     return str(metodo or 'Otro')
 
 
-def calcular_mejor_metodo_historial():
-    """Calcula qué método base acierta más según el historial evaluado contra resultados reales."""
+def calcular_estadisticas_metodos_historial():
+    """Calcula aciertos y números evaluados por método del juego actual."""
     historial = st.session_state.get('historial', [])
     if not historial:
-        return None
+        return {}
 
     juego_actual = st.session_state.get('juego_actual', 'quini6')
     historial_filtrado = [
@@ -1687,14 +1693,15 @@ def calcular_mejor_metodo_historial():
         if inferir_juego_historial(e.get('juego', 'Quini 6')) == juego_actual
     ]
     if not historial_filtrado:
-        return None
+        return {}
 
     try:
         df_real = cargar_resultados_reales_historial(juego_actual)
-    except Exception:
-        return None
+    except (OSError, ValueError, KeyError) as error:
+        st.warning(f"No se pudieron evaluar los métodos del historial: {error}")
+        return {}
     if df_real is None or df_real.empty:
-        return None
+        return {}
 
     stats = {}  # metodo_base -> [aciertos, numeros_evaluados]
     for entry in historial_filtrado:
@@ -1708,6 +1715,14 @@ def calcular_mejor_metodo_historial():
             acumulado[0] += resultado.get('aciertos', 0)
             acumulado[1] += 6
 
+    return stats
+
+
+def calcular_mejor_metodo_historial(stats=None):
+    """Calcula qué método base acierta más, incluyendo Charly."""
+    if stats is None:
+        stats = calcular_estadisticas_metodos_historial()
+
     mejor = None
     for metodo_base, (aciertos, total) in stats.items():
         if total == 0:
@@ -1717,6 +1732,18 @@ def calcular_mejor_metodo_historial():
             mejor = (metodo_base, pct)
 
     return mejor
+
+
+def calcular_menores_metodos_historial(stats):
+    """Compara los métodos originales, sin incluir Charly."""
+    metodos = ('Estándar', 'Condicional', 'Rápido')
+    faltantes = [metodo for metodo in metodos if metodo not in stats or not stats[metodo][1]]
+    if faltantes:
+        return [], faltantes
+
+    porcentajes = {metodo: Fraction(*stats[metodo]) for metodo in metodos}
+    menor = min(porcentajes.values())
+    return [(metodo, float(menor * 100)) for metodo in metodos if porcentajes[metodo] == menor], []
 
 
 def agrupar_historial_por_fecha(historial):
@@ -2195,6 +2222,25 @@ def generar_prediccion_rapida(freq_analyzer):
         'score_promedio': score_promedio,
         'detalles': dict(top_candidatos)
     }
+
+
+def generar_prediccion_charly(predicciones, frecuencia_reciente, frecuencia_20, frecuencia_historica):
+    """Selecciona seis candidatos por votos y frecuencias."""
+    if len(predicciones) != 3 or any(len(serie) != 6 or len(set(serie)) != 6 for serie in predicciones):
+        raise ValueError("Charly necesita tres predicciones de seis numeros distintos.")
+
+    votos = Counter(numero for serie in predicciones for numero in serie)
+    candidatos = sorted(
+        votos,
+        key=lambda numero: (
+            -votos[numero],
+            -frecuencia_20[numero],
+            -frecuencia_reciente[numero],
+            -frecuencia_historica[numero],
+            numero,
+        ),
+    )
+    return sorted(candidatos[:6])
 
 
 # ============================================================================
@@ -3129,7 +3175,7 @@ def main():
             
             - **Estándar**: Probabilidades estáticas, rápido
             - **Condicional**: Considera correlaciones, más preciso
-            - **Ambos**: Compara resultados lado a lado
+            - **Ambos**: Genera Estándar, Condicional, Rápido y Charly
             """)
         
         return
@@ -3442,6 +3488,51 @@ def main():
                             },
                             numero_plus=_plus_loto
                         )
+
+                        prediccion_charly = generar_prediccion_charly(
+                            [
+                                result['standard']['combination'],
+                                result['conditional']['combination'],
+                                prediccion_rapida['numeros'],
+                            ],
+                            freq_analyzer.results['frecuencia_reciente'],
+                            Counter(
+                                numero
+                                for numeros in freq_analyzer.data.tail(20)['numeros']
+                                for numero in numeros
+                            ),
+                            freq_analyzer.results['frecuencia_absoluta'],
+                        )
+                        pares_charly = sum(1 for n in prediccion_charly if n % 2 == 0)
+                        analysis_charly = {
+                            'suma_total': sum(prediccion_charly),
+                            'score_promedio': sum(scores[n] for n in prediccion_charly) / 6,
+                            'pares': pares_charly,
+                            'impares': 6 - pares_charly,
+                            'consecutivos': sum(
+                                1 for a, b in zip(prediccion_charly, prediccion_charly[1:])
+                                if b - a == 1
+                            ),
+                        }
+
+                        st.markdown("---")
+                        st.markdown("### Método Charly")
+                        mostrar_numeros_predichos(prediccion_charly, "")
+                        st.markdown("##### Estadísticas")
+                        subcol1, subcol2, subcol3, _ = st.columns([1, 1, 1, 3])
+                        with subcol1:
+                            st.metric("Suma", analysis_charly['suma_total'])
+                        with subcol2:
+                            st.metric("Score", f"{analysis_charly['score_promedio']:.3f}")
+                        with subcol3:
+                            st.metric("Pares", f"{pares_charly}/6")
+
+                        agregar_al_historial(
+                            prediccion_charly,
+                            "Charly",
+                            analysis_charly,
+                            numero_plus=_plus_loto,
+                        )
                     
                     else:
                         # UN SOLO MÉTODO
@@ -3512,13 +3603,22 @@ def main():
                         nums_std = ', '.join([f"{int(n):02d}" for n in result['standard']['combination']])
                         nums_cond = ', '.join([f"{int(n):02d}" for n in result['conditional']['combination']])
                         nums_rapido = ', '.join([f"{int(n):02d}" for n in prediccion_rapida['numeros']])
-                        texto_copiar = f"{nombre_juego_copiar}:\nEstándar{opt_suffix}: {nums_std}\nCondicional{opt_suffix}: {nums_cond}\nRápido: {nums_rapido}\n"
+                        nums_charly = ', '.join([f"{int(n):02d}" for n in prediccion_charly])
+                        texto_copiar = f"{nombre_juego_copiar}:\nEstándar{opt_suffix}: {nums_std}\nCondicional{opt_suffix}: {nums_cond}\nRápido: {nums_rapido}\nCharly: {nums_charly}\n"
                         if st.session_state.juego_actual == 'loto':
                             texto_copiar += f"Numero plus: {_plus_loto}\n"
 
-                        mejor_metodo = calcular_mejor_metodo_historial()
+                        estadisticas_metodos = calcular_estadisticas_metodos_historial()
+                        mejor_metodo = calcular_mejor_metodo_historial(estadisticas_metodos)
                         if mejor_metodo:
                             texto_copiar += f"Mejor método: {mejor_metodo[0]} ({mejor_metodo[1]:.1f}% aciertos)\n"
+
+                        menores_metodos, faltantes = calcular_menores_metodos_historial(estadisticas_metodos)
+                        if menores_metodos:
+                            nombres = ', '.join(metodo for metodo, _ in menores_metodos)
+                            texto_copiar += f"Menor acierto: {nombres} ({menores_metodos[0][1]:.1f}% aciertos)\n"
+                        else:
+                            texto_copiar += f"Menor acierto: no disponible (sin resultados para {', '.join(faltantes)})\n"
 
                         if lineas_pozos:
                             texto_copiar += "\n" + "\n".join(lineas_pozos)

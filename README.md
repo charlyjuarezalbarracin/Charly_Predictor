@@ -14,6 +14,8 @@ Sistema profesional de análisis y predicción para el Quini 6 basado en estadí
 - ✅ **Generador de Combinaciones** con restricciones configurables
 - ✅ **Sistema de Backtesting** para validación y ajuste de parámetros
 - ✅ **Optimización con Algoritmos Genéticos**
+- En la web, «Ambos métodos» genera también Charly para Loto y Quini: selecciona seis números de las series Estándar, Condicional y Rápido por votos; desempata por frecuencia en los últimos 20 sorteos, luego en los últimos 50, después en todo el historial y finalmente por número menor. Charly se guarda y evalúa en el historial y aparece en el texto copiable. En Loto utiliza el mismo Plus. Esta serie se genera sin portfolio.
+- El texto copiable muestra el menor porcentaje de aciertos entre Estándar, Condicional y Rápido para el juego seleccionado, incluidos los empates. Si falta algún método con resultados evaluados, indica que no está disponible. Charly sigue participando en el cálculo del mejor método.
 - El Quini muestra debajo de los pozos la fecha y los resultados del último día del CSV, con ceros iniciales y en orden de extracción, sin número de sorteo.
 - En Loto, Historial reconoce premios desde 4 aciertos en Tradicional y Match. Al actualizar datos, se guardan por fecha los importes oficiales de «Premio uni.» (por persona, sin multiplicador Plus), separados del pozo total. Si falta el importe del sorteo correspondiente, se muestra como no disponible; nunca se usa el de otra fecha.
 - El texto de aciertos y premio solo aparece para categorias premiadas: 4, 5 o 6 en Tradicional y Match, 6 en Desquite y la categoria oficial del sorteo en Sale o Sale. Las filas y los numeros permanecen visibles aunque no tengan premio. Si la categoria quedo vacante en ese sorteo, no se muestra.
