@@ -16,6 +16,39 @@ RAIZ = Path(__file__).resolve().parents[1]
 
 
 class TestMetodoCharly(unittest.TestCase):
+    def test_copia_plus_loto_modo_individual_y_portfolio(self):
+        abrir = builtins.open
+        top3 = app.predecir_numero_plus(str(RAIZ / "data" / "loto" / "loto_historico.csv"))["top3"]
+        linea = f"Número plus: {top3[0]} ( {top3[1]} - {top3[2]} )"
+        with tempfile.TemporaryDirectory() as carpeta:
+            historial_temporal = Path(carpeta) / "historial.json"
+            parametros_temporales = Path(carpeta) / "parametros.json"
+            historial_temporal.write_text("[]", encoding="utf-8")
+
+            def abrir_aislado(ruta, mode="r", *args, **kwargs):
+                nombre = str(ruta).replace("\\", "/")
+                if nombre == "data/historial_predicciones.json":
+                    ruta = historial_temporal
+                elif nombre == "data/parametros_inversiones.json" and "w" in mode:
+                    ruta = parametros_temporales
+                return abrir(ruta, mode, *args, **kwargs)
+
+            with patch("builtins.open", side_effect=abrir_aislado):
+                for portfolio in (False, True):
+                    with self.subTest(portfolio=portfolio):
+                        pantalla = AppTest.from_file(str(RAIZ / "app.py"), default_timeout=120).run()
+                        pantalla.radio[0].set_value("Loto").run()
+                        if portfolio:
+                            next(c for c in pantalla.checkbox if c.label == "Generar múltiples combinaciones").check().run()
+                        else:
+                            next(r for r in pantalla.radio if r.label == "Selecciona el método:").set_value("Estándar (Rápido)").run()
+                        next(b for b in pantalla.button if b.label.startswith("GENERAR PREDICCI")).click().run()
+                        self.assertFalse(pantalla.exception)
+                        copias = [c.value for c in pantalla.code if c.value.startswith("Loto:\n")]
+                        self.assertEqual(len(copias), 2 if portfolio else 1)
+                        for copia in copias:
+                            self.assertIn(linea, copia)
+
     def test_comparacion_menor_excluye_charly_y_mejor_lo_incluye(self):
         historial = [
             {"juego": "Quini 6", "metodo": "Estándar + Optimizer", "aciertos": [1, 1, 1, 1]},
@@ -217,7 +250,10 @@ class TestMetodoCharly(unittest.TestCase):
                             copia,
                         )
                         if juego == "Loto":
-                            self.assertIn(f"Numero plus: {plus}", copia)
+                            top3 = app.predecir_numero_plus(str(RAIZ / "data" / "loto" / "loto_historico.csv"))["top3"]
+                            self.assertIn(f"Número plus: {plus} ( {top3[1]} - {top3[2]} )", copia)
+                        else:
+                            self.assertNotIn("Número plus:", copia)
                         self.assertTrue(any("Método Charly" in m.value for m in pantalla.markdown))
                         modalidad = "Loto Tradicional" if juego == "Loto" else "Tradicional"
                         self.assertTrue(any(

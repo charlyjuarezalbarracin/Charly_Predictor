@@ -1,113 +1,113 @@
 {
   "Plus": {
-    "numero": 1,
+    "numero": 0,
     "vacante": true
   },
   "Meta": {
-    "sorteo": "3940",
-    "fecha": "2026-12-02",
-    "pozo_estimado": "23752000000",
-    "xml_url": "https://loto.loteriadelaciudad.gob.ar/export/descarga.php?sorteo=2026/12/LTO51X20261202.xml"
+    "sorteo": "3942",
+    "fecha": "2026-12-09",
+    "pozo_estimado": "24510000000",
+    "xml_url": "https://loto.loteriadelaciudad.gob.ar/export/descarga.php?sorteo=2026/12/LTO51X20261209.xml"
   },
   "Resultados": {
     "Tradicional": [
+      2,
+      5,
       6,
-      11,
       14,
-      24,
-      31,
-      32
-    ],
-    "Match": [
-      0,
-      15,
-      17,
-      27,
-      38,
-      43
-    ],
-    "Desquite": [
-      8,
-      12,
-      19,
-      21,
-      25,
-      42
-    ],
-    "SaleOSale": [
-      6,
-      12,
-      14,
-      31,
-      36,
+      26,
       39
     ],
-    "Plus": 1
+    "Match": [
+      8,
+      9,
+      14,
+      22,
+      30,
+      31
+    ],
+    "Desquite": [
+      0,
+      4,
+      25,
+      33,
+      36,
+      40
+    ],
+    "SaleOSale": [
+      5,
+      7,
+      16,
+      19,
+      40,
+      44
+    ],
+    "Plus": 0
   },
   "Premios": {
     "Tradicional": {
       "6": {
-        "pozo": "4914190996",
+        "pozo": "4996960115",
         "ganadores": "Vacante",
         "premio_unitario": null
       },
       "5": {
-        "pozo": "16723238",
-        "ganadores": "14",
-        "premio_unitario": "1194517.03"
+        "pozo": "15157632",
+        "ganadores": "3",
+        "premio_unitario": "5052544.20"
       },
       "4": {
-        "pozo": "3344647",
-        "ganadores": "677",
-        "premio_unitario": "4940.40"
+        "pozo": "3031526",
+        "ganadores": "363",
+        "premio_unitario": "8351.31"
       }
     },
     "Match": {
       "6": {
-        "pozo": "2782091623",
+        "pozo": "2864860741",
         "ganadores": "Vacante",
         "premio_unitario": null
       },
       "5": {
-        "pozo": "16723238",
-        "ganadores": "4",
-        "premio_unitario": "4180809.60"
+        "pozo": "15157632",
+        "ganadores": "14",
+        "premio_unitario": "1082688.04"
       },
       "4": {
-        "pozo": "3344647",
-        "ganadores": "156",
-        "premio_unitario": "21440.05"
+        "pozo": "3031526",
+        "ganadores": "592",
+        "premio_unitario": "5120.82"
       }
     },
     "Desquite": {
       "6": {
-        "pozo": "122940086",
+        "pozo": "204285657",
         "ganadores": "Vacante",
         "premio_unitario": null
       }
     },
     "SaleOSale": {
       "5": {
-        "pozo": "43075008",
+        "pozo": "39042387",
         "ganadores": "5",
-        "premio_unitario": "8615001.60"
+        "premio_unitario": "7808477.40"
       }
     }
   },
   "Tradicional": {
-    "premio": "4914190996",
+    "premio": "4996960115",
     "ganadores": "Vacante"
   },
   "Match": {
-    "premio": "2782091623",
+    "premio": "2864860741",
     "ganadores": "Vacante"
   },
   "Desquite": {
-    "premio": "122940086",
+    "premio": "204285657",
     "ganadores": "Vacante"
   },
   "SaleOSale": {
-    "premio": "43075008",
+    "premio": "39042387",
     "ganadores": "5"
   },
   "Historial_premios": {
@@ -1673,6 +1673,122 @@
             "pozo": "43075008",
             "ganadores": "5",
             "premio_unitario": "8615001.60"
+          }
+        }
+      }
+    },
+    "2026-12-05": {
+      "Meta": {
+        "sorteo": "3941",
+        "fecha": "2026-12-05",
+        "pozo_estimado": "24202000000",
+        "xml_url": "https://loto.loteriadelaciudad.gob.ar/export/descarga.php?sorteo=2026/12/LTO51X20261205.xml"
+      },
+      "Premios": {
+        "Tradicional": {
+          "6": {
+            "pozo": "4965071883",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "22299710",
+            "ganadores": "11",
+            "premio_unitario": "2027246.40"
+          },
+          "4": {
+            "pozo": "4459942",
+            "ganadores": "494",
+            "premio_unitario": "9028.22"
+          }
+        },
+        "Match": {
+          "6": {
+            "pozo": "2832972509",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "22299710",
+            "ganadores": "7",
+            "premio_unitario": "3185672.91"
+          },
+          "4": {
+            "pozo": "4459942",
+            "ganadores": "461",
+            "premio_unitario": "9674.49"
+          }
+        },
+        "Desquite": {
+          "6": {
+            "pozo": "172945872",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          }
+        },
+        "SaleOSale": {
+          "6": {
+            "pozo": "57438648",
+            "ganadores": "1",
+            "premio_unitario": "57438648.00"
+          }
+        }
+      }
+    },
+    "2026-12-09": {
+      "Meta": {
+        "sorteo": "3942",
+        "fecha": "2026-12-09",
+        "pozo_estimado": "24510000000",
+        "xml_url": "https://loto.loteriadelaciudad.gob.ar/export/descarga.php?sorteo=2026/12/LTO51X20261209.xml"
+      },
+      "Premios": {
+        "Tradicional": {
+          "6": {
+            "pozo": "4996960115",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "15157632",
+            "ganadores": "3",
+            "premio_unitario": "5052544.20"
+          },
+          "4": {
+            "pozo": "3031526",
+            "ganadores": "363",
+            "premio_unitario": "8351.31"
+          }
+        },
+        "Match": {
+          "6": {
+            "pozo": "2864860741",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          },
+          "5": {
+            "pozo": "15157632",
+            "ganadores": "14",
+            "premio_unitario": "1082688.04"
+          },
+          "4": {
+            "pozo": "3031526",
+            "ganadores": "592",
+            "premio_unitario": "5120.82"
+          }
+        },
+        "Desquite": {
+          "6": {
+            "pozo": "204285657",
+            "ganadores": "Vacante",
+            "premio_unitario": null
+          }
+        },
+        "SaleOSale": {
+          "5": {
+            "pozo": "39042387",
+            "ganadores": "5",
+            "premio_unitario": "7808477.40"
           }
         }
       }

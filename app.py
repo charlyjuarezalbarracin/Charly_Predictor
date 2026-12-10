@@ -2523,7 +2523,11 @@ def aplicar_fallback_copiado_nativo():
     )
 
 
-def mostrar_portfolio(portfolio, freq_analyzer, portfolio_gen, metodo_nombre, numero_plus=None):
+def formatear_plus_copiable(plus_top3):
+    return f"Número plus: {plus_top3[0]} ( {plus_top3[1]} - {plus_top3[2]} )"
+
+
+def mostrar_portfolio(portfolio, freq_analyzer, portfolio_gen, metodo_nombre, plus_top3=None):
     """Muestra un portfolio de combinaciones generadas"""
     st.markdown(f"### {len(portfolio)} Combinaciones Generadas")
     
@@ -2586,7 +2590,7 @@ def mostrar_portfolio(portfolio, freq_analyzer, portfolio_gen, metodo_nombre, nu
                 'impares': 6 - pares,
                 'consecutivos': 0
             },
-            numero_plus=numero_plus
+            numero_plus=plus_top3[0] if plus_top3 is not None else None
         )
     
     # Resumen de cobertura
@@ -2619,6 +2623,8 @@ def mostrar_portfolio(portfolio, freq_analyzer, portfolio_gen, metodo_nombre, nu
     
     nombre_juego_copiar = "Loto" if st.session_state.juego_actual == 'loto' else "Quini6"
     texto_copiar = f"{nombre_juego_copiar}:\n" + '\n'.join(texto_copiar_lines)
+    if plus_top3 is not None:
+        texto_copiar += "\n" + formatear_plus_copiable(plus_top3)
     mostrar_bloque_copiable(texto_copiar, key_base="portfolio")
 
 
@@ -3280,6 +3286,7 @@ def main():
 
             # Calcular número plus para Loto (una sola vez, se reutiliza en historial y display)
             _plus_loto = None
+            _plus_top3 = None
             if st.session_state.juego_actual == 'loto':
                 _config_loto = obtener_config_juego('loto')
                 _plus_result = predecir_numero_plus(_config_loto['csv_path'])
@@ -3302,7 +3309,7 @@ def main():
                     
                     st.markdown("---")
                     st.markdown("## Método Estándar")
-                    mostrar_portfolio(portfolio_std, freq_analyzer, portfolio_gen, "Estándar", numero_plus=_plus_loto)
+                    mostrar_portfolio(portfolio_std, freq_analyzer, portfolio_gen, "Estándar", plus_top3=_plus_top3)
                     
                     # MÉTODO CONDICIONAL
                     with st.spinner(f"Generando {n_combinaciones} combinaciones (Método Condicional)..."):
@@ -3317,7 +3324,7 @@ def main():
                     
                     st.markdown("---")
                     st.markdown("## Método Condicional")
-                    mostrar_portfolio(portfolio_cond, freq_analyzer, portfolio_gen_cond, "Condicional", numero_plus=_plus_loto)
+                    mostrar_portfolio(portfolio_cond, freq_analyzer, portfolio_gen_cond, "Condicional", plus_top3=_plus_top3)
                 
                 else:
                     # Un solo método
@@ -3333,7 +3340,7 @@ def main():
                         )
                     
                     st.markdown("---")
-                    mostrar_portfolio(portfolio, freq_analyzer, portfolio_gen, metodo_texto, numero_plus=_plus_loto)
+                    mostrar_portfolio(portfolio, freq_analyzer, portfolio_gen, metodo_texto, plus_top3=_plus_top3)
                 
                 # NÚMERO PLUS para portfolio (solo Loto)
                 if st.session_state.juego_actual == 'loto':
@@ -3606,7 +3613,7 @@ def main():
                         nums_charly = ', '.join([f"{int(n):02d}" for n in prediccion_charly])
                         texto_copiar = f"{nombre_juego_copiar}:\nEstándar{opt_suffix}: {nums_std}\nCondicional{opt_suffix}: {nums_cond}\nRápido: {nums_rapido}\nCharly: {nums_charly}\n"
                         if st.session_state.juego_actual == 'loto':
-                            texto_copiar += f"Numero plus: {_plus_loto}\n"
+                            texto_copiar += formatear_plus_copiable(_plus_top3) + "\n"
 
                         estadisticas_metodos = calcular_estadisticas_metodos_historial()
                         mejor_metodo = calcular_mejor_metodo_historial(estadisticas_metodos)
@@ -3628,7 +3635,7 @@ def main():
                             texto_copiar = f"(Opt) {texto_copiar}"
                         texto_copiar = f"{nombre_juego_copiar}:\n" + texto_copiar
                         if st.session_state.juego_actual == 'loto':
-                            texto_copiar += f"\nNumero plus: {_plus_loto}"
+                            texto_copiar += "\n" + formatear_plus_copiable(_plus_top3)
                         if lineas_pozos:
                             texto_copiar += "\n\n" + "\n".join(lineas_pozos)
                     
